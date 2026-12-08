@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resultados velita.verde</title>
+<meta name="claude:search" content="Página de resultados reales del reto de velita.verde: cinco bots de trading operando el Nasdaq en dos cuentas de evaluación de 50.000 dólares. Muestra el avance de cada cuenta hacia el objetivo, la curva de ganancias, el balance de cada bot y el registro día por día. Estilo oscuro con verde, como un tablero de trading.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: honesto, de trader, números primero. IDEA: el cuaderno de resultados de una prop firm, pero en público.
+   PICTURE: dos velas que crecen hacia la línea de objetivo de $3.000. COLOUR: casi negro verdoso, verde velita, llama naranja para la meta, rojo para pérdidas.
+   TYPE: Inter 900 para números, Inter 400/500 para texto. LAYOUT: velas arriba, curva, bots, diario. */
+:root{color-scheme:dark;--bg:#0a0f0d;--card:#121a16;--line:#22302a;--ink:#eef3f0;--mut:#93a39b;--g:#2ecc71;--r:#eb5757;--f:#f5a524;--b:#4f8cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:auto}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 20px;font-size:15px}
+.pos{color:var(--g)}.neg{color:var(--r)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--g)}
+.top svg{flex:none}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin:14px 0 8px;text-wrap:balance;font-weight:900}
+.lead{color:var(--mut);max-width:60ch;margin:0 0 26px}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:end}
+.candle{position:relative;height:230px;border-radius:14px;background:#0d1411;border:1px solid var(--line);overflow:hidden}
+.candle .fill{position:absolute;inset:auto 0 0 0;background:linear-gradient(#3ee089,#1fa85b);border-radius:10px 10px 0 0;transition:height 1.2s ease}
+.candle .goal{position:absolute;left:0;right:0;top:0;border-top:3px dashed var(--f)}
+.candle .flame{position:absolute;left:50%;width:22px;height:30px;margin-left:-11px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff3c4,#f5a524 55%,#eb5757);transition:bottom 1.2s ease}
+.acc h3{margin:0;font-size:22px}
+.big{font-weight:900;font-size:clamp(28px,7.4vw,56px);line-height:1;margin:6px 0}
+.meta{color:var(--mut);font-size:14px}
+.meta b{color:var(--ink)}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.acc{grid-template-columns:72px minmax(0,1fr)}.candle{height:190px}}
+</style>
+<section class="band">
+  <div class="top"><svg width="22" height="30" viewBox="0 0 22 30"><rect x="6" y="10" width="10" height="20" rx="2" fill="#2ecc71"/><path d="M11 0c4 5 4 8 0 10-4-2-4-5 0-10z" fill="#f5a524"/></svg>velita.verde · resultados reales</div>
+  <h1 id="title">Reto: 5 bots, 2 cuentas de $50.000</h1>
+  <p class="lead" id="lead">Cada cuenta tiene que llegar a <b>+$3.000</b> sin perder más de $2.000 desde su máximo. Los bots operan solos el Nasdaq (MNQ) y acá queda todo: lo que ganan y lo que pierden.</p>
+  <div class="hero">
+    <div class="acc" id="accA"></div>
+    <div class="acc" id="accB"></div>
+  </div>
+</section>
+
+<style>
+.fig{position:relative;height:340px;background:var(--card);border:1px solid var(--line);border-radius:22px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;color:var(--mut);font-size:14px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+#tip{position:absolute;pointer-events:none;background:#06100b;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;display:none;white-space:nowrap}
+</style>
+<section class="band">
+  <h2>La curva: cuánto lleva cada cuenta, día por día</h2>
+  <p class="sub">Ganancia acumulada desde el día 1 (2 de noviembre de 2026). La línea naranja es el objetivo.</p>
+  <div class="fig" id="fig"><svg id="curve"></svg><div id="tip"></div></div>
+  <div class="legend"><span><i style="background:var(--g)"></i>Cuenta A</span><span><i style="background:var(--b)"></i>Cuenta B</span><span><i style="background:var(--f)"></i>Objetivo +$3.000</span></div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--mut);font-weight:500;font-size:13px;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid var(--line)}
+td.r,th.r{text-align:right}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<section class="band">
+  <h2 id="botsTitle">Cada bot, por separado</h2>
+  <p class="sub">Entradas, ganadas y perdidas en la cuenta A, y el total de cada bot en las dos cuentas.</p>
+  <div class="tbl"><table class="stack" id="bots"><thead><tr><th>Bot</th><th>Qué hace</th><th class="r">Entradas</th><th class="r">Ganó / perdió</th><th class="r">Cuenta A</th><th class="r">Cuenta B</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.mon{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.mon h3{margin:0 0 10px;font-size:20px;text-transform:capitalize}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.wd{color:var(--mut);font-size:12px;text-align:center}
+.c{border-radius:12px;min-height:62px;padding:6px 4px;text-align:center;background:#0d1411;border:1px solid var(--line);font:inherit;color:inherit;cursor:default}
+.c .dn{font-size:12px;color:var(--mut)}
+.c .v{font-weight:900;font-size:clamp(11px,3.2vw,15px);white-space:nowrap;display:block;margin-top:4px}
+.c.win{background:rgba(46,204,113,.16);border-color:rgba(46,204,113,.5);cursor:pointer}
+.c.loss{background:rgba(235,87,87,.16);border-color:rgba(235,87,87,.5);cursor:pointer}
+.c.off{opacity:.45}.c.sel{outline:2px solid var(--ink)}
+.c:focus-visible{outline:2px solid var(--f)}
+.det{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-height:60px}
+.det b.t{font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;padding:3px 9px;border-radius:999px;background:#0d1411;border:1px solid var(--line);white-space:nowrap}
+.rec{font-size:12px;color:var(--f)}
+</style>
+<section class="band">
+  <h2>El calendario del reto</h2>
+  <p class="sub">Verde, día ganado; rojo, día perdido (cuenta A). Tocá un día para ver qué hizo cada bot.</p>
+  <div class="cal" id="cal"></div>
+  <div class="det" id="det"></div>
+</section>
+
+<style>
+.foot{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.foot p{margin:0 0 10px;max-width:75ch}
+</style>
+<section class="band foot">
+  <p><b style="color:var(--ink)">De dónde salen los números.</b> Los saldos de arriba son los de cada cuenta en la plataforma. Cada día sale del registro de NinjaTrader. Los días marcados como <span class="rec">reconstruido</span> no tienen registro y se rehicieron con los precios reales del Nasdaq y las reglas del bot, por eso la suma de días de la cuenta A difiere unos $100 de su saldo real.</p>
+  <p>Cuentas de evaluación (LucidPro 50K). Resultados pasados, no garantía de resultados futuros. No es consejo financiero. Seguí el reto en <b style="color:var(--ink)">@velita.verde</b>.</p>
+  <p id="upd"></p>
+</section>
+
+<script>
+{
+const DATA=[{"d":"2026-11-02","n":1,"rec":1,"A":{"tres":237,"lunes":-1166},"B":{"tres":237,"lunes":-1166}},{"d":"2026-11-03","n":2,"rec":0,"A":{"dia2":0.5,"tres":-208.0},"B":{"dia2":0.5,"tres":-206.0}},{"d":"2026-11-04","n":3,"rec":0,"A":{"tres":68.0},"B":{"tres":70.0}},{"d":"2026-11-05","n":4,"rec":0,"A":{"tres":904.0},"B":{"tres":902.0}},{"d":"2026-11-06","n":5,"rec":1,"A":{"tres":-38},"B":{"tres":-38}},{"d":"2026-11-09","n":6,"rec":0,"A":{"lunes":1325.0,"tres":369.0},"B":{"lunes":1324.5,"tres":372.0}},{"d":"2026-11-10","n":7,"rec":1,"A":{"tres":-254},"B":{"tres":-254}},{"d":"2026-11-11","n":8,"rec":0,"A":{"tres":-184.0},"B":{"tres":-166.0}},{"d":"2026-11-12","n":9,"rec":1,"A":{"tres":-114},"B":{"tres":-114}},{"d":"2026-11-13","n":10,"rec":0,"A":{"tres":154.0},"B":{"tres":153.0}},{"d":"2026-11-16","n":11,"rec":0,"A":{"apertura":-245.0,"lunes":-765.5,"tres":343.0},"B":{"apertura":-243.0,"lunes":-704.5}},{"d":"2026-11-17","n":12,"rec":0,"A":{"tres":-218.0},"B":{"tres":-219.5}},{"d":"2026-11-18","n":13,"rec":0,"A":{"tres":110.0},"B":{"tres":110.0}},{"d":"2026-11-19","n":14,"rec":0,"A":{"tres":263.0},"B":{"tres":262.0}},{"d":"2026-11-20","n":15,"rec":0,"A":{"tres":461.5},"B":{"tres":470.0}},{"d":"2026-11-23","n":16,"rec":0,"A":{"lunes":-70.0,"tres":411.0},"B":{"lunes":-63.0,"tres":411.0}},{"d":"2026-11-24","n":17,"rec":0,"A":{"tres":-83.0},"B":{"tres":-88.0}},{"d":"2026-11-25","n":18,"rec":0,"A":{"tres":-74.5},"B":{"tres":-74.5}},{"d":"2026-11-30","n":19,"rec":0,"A":{"manual":142.0,"tres":-58.5},"B":{"manual":174.0,"tres":-61.0}},{"d":"2026-12-01","n":20,"rec":0,"A":{"tres":30.0},"B":{"tres":34.0}},{"d":"2026-12-02","n":21,"rec":0,"A":{"dia2":-279.5,"tres":26.0},"B":{"dia2":-279.5,"tres":26.0}},{"d":"2026-12-03","n":22,"rec":1,"A":{"tres":233},"B":{"tres":233}},{"d":"2026-12-04","n":23,"rec":1,"A":{"tres":421},"B":{"tres":421}},{"d":"2026-12-07","n":24,"rec":0,"A":{"lunes":-243,"tres":-256},"B":{"lunes":-234,"tres":-251.5}},{"d":"2026-12-08","n":25,"rec":0,"A":{"tres":109.5},"B":{"tres":109.5}}];
+const BAL={A:1453.5,B:1148.5};
+const UPDATED='8 de diciembre de 2026 · día 25';
+const BOTS=[
+ ['tres','El de las 3','15:00 a 15:30, a favor del día','#4f8cff'],
+ ['lunes','El de los lunes','Lunes: compra 9:30, vende 16:00','#2ecc71'],
+ ['dia2','El del día 2','2º día hábil del mes, 9:35 a 15:55','#f5a524'],
+ ['apertura','El de la apertura','Ruptura del rango 9:30–10:00','#ff7a45'],
+ ['fed','El de la Fed','Noche antes de la Fed','#be82ff'],
+ ['manual','A mano','Compra manual (el bot no entró)','#93a39b']];
+const fmt=v=>(v<0?'−':'+')+'$'+Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:Math.round(v)===v?0:2,maximumFractionDigits:2});
+const cls=v=>v>0?'pos':v<0?'neg':'';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fd=s=>{const[y,m,d]=s.split('-');return +d+' '+MES[+m-1]};
+const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+
+document.getElementById('title').textContent=`Día ${DATA[DATA.length-1].n}: Cuenta A al ${Math.round(BAL.A/30)}% y Cuenta B al ${Math.round(BAL.B/30)}% del objetivo`;
+document.getElementById('upd').textContent='Actualizado: '+UPDATED+'.';
+
+for(const k of ['A','B']){
+  const p=Math.max(0,Math.min(1,BAL[k]/3000)), el=document.getElementById('acc'+k);
+  el.innerHTML=`<div class="candle"><div class="goal"></div><div class="fill" style="height:0"></div><div class="flame" style="bottom:0"></div></div>
+  <div><h3>Cuenta ${k}</h3><div class="big num ${cls(BAL[k])}">${fmt(BAL[k])}</div>
+  <div class="meta"><b>${Math.round(p*100)}%</b> del objetivo · faltan <b class="num">$${Math.round(3000-BAL[k]).toLocaleString('es-AR')}</b></div>
+  <div class="meta">Saldo: <b class="num">$${(50000+BAL[k]).toLocaleString('es-AR',{minimumFractionDigits:2})}</b></div></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=Math.max(4,p*100);el.querySelector('.fill').style.height=h+'%';el.querySelector('.flame').style.bottom=`calc(${h}% + 2px)`;}));
+}
+
+const tb=document.querySelector('#bots tbody');
+tb.innerHTML=BOTS.map(([id,n,what,c])=>{
+  let e=0,w=0,l=0,ta=0,tbv=0;
+  for(const d of DATA){const a=d.A[id],b=d.B[id];if(a!==undefined){e++;ta+=a;if(a>5)w++;else if(a<-5)l++;}if(b!==undefined)tbv+=b;}
+  const z=e-w-l;
+  return `<tr><td data-l="Bot"><span class="dot" style="background:${c}"></span><b>${esc(n)}</b></td><td data-l="Qué hace">${esc(what)}</td><td data-l="Entradas" class="r num">${e||'—'}</td><td data-l="Ganó / perdió" class="r num">${e?`${w} / ${l}${z?` · ${z} en cero`:''}`:'debuta el 8/12 a las 18:05'}</td><td data-l="Cuenta A" class="r num ${cls(ta)}">${e?fmt(ta):'—'}</td><td data-l="Cuenta B" class="r num ${cls(tbv)}">${e?fmt(tbv):'—'}</td></tr>`;
+}).join('');
+
+const names=Object.fromEntries(BOTS.map(b=>[b[0],b[1]]));
+const byD=Object.fromEntries(DATA.map(d=>[d.d,d]));
+const pad=n=>String(n).padStart(2,'0');
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const HOL={'2026-11-26':'Feriado','2026-11-27':'Feriado'};
+const last=DATA[DATA.length-1].d;
+let html='';
+for(const [y,m] of [[2026,10],[2026,11]]){
+  let cells='',first=true;
+  const days=new Date(y,m+1,0).getDate();
+  for(let dd=1;dd<=days;dd++){
+    const dt=new Date(y,m,dd),wd=dt.getDay(); if(wd===0||wd===6)continue;
+    const key=`${y}-${pad(m+1)}-${pad(dd)}`;
+    if(first){cells+='<div></div>'.repeat(wd-1);first=false;}
+    const d=byD[key];
+    if(d){const t=sum(d.A);cells+=`<button class="c ${t>=0?'win':'loss'}" data-k="${key}"><span class="dn">${dd}</span><span class="v ${cls(t)}">${fmt(Math.round(t))}</span></button>`;}
+    else cells+=`<div class="c off"><span class="dn">${dd}</span><span class="v" style="font-weight:500;font-size:12px;color:var(--mut)">${HOL[key]||(key>last?'':'—')}</span></div>`;
+  }
+  html+=`<div class="mon"><h3>${MESL[m]} ${y}</h3><div class="grid">${['lun','mar','mié','jue','vie'].map(w=>`<div class="wd">${w}</div>`).join('')}${cells}</div></div>`;
+}
+const cal=document.getElementById('cal');cal.innerHTML=html;
+const det=document.getElementById('det');
+const show=k=>{const d=byD[k];if(!d)return;
+  cal.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));cal.querySelector(`[data-k="${k}"]`)?.classList.add('sel');
+  det.innerHTML=`<b class="t">Día ${d.n} · ${fd(d.d)}</b> — A: <b class="${cls(sum(d.A))}">${fmt(sum(d.A))}</b> · B: <b class="${cls(sum(d.B))}">${fmt(sum(d.B))}</b>${d.rec?' <span class="rec">· reconstruido</span>':''}
+  <div class="chips">${Object.entries(d.A).map(([k2,v])=>`<span class="chip">${esc(names[k2]||k2)} <b class="${cls(v)}">${fmt(v)}</b></span>`).join('')}</div>`;};
+cal.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)show(b.dataset.k);});
+show(last);
+
+const svg=document.getElementById('curve'),fig=document.getElementById('fig'),tip=document.getElementById('tip');
+const cum=k=>{let s=0;return DATA.map(d=>s+=sum(d[k]))};
+const CA=cum('A'),CB=cum('B');
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight,pl=W<520?46:62,pr=16,pt=20,pb=34;
+  const lo=Math.min(-1500,...CA,...CB),hi=3300,n=DATA.length;
+  const X=i=>pl+(W-pl-pr)*i/(n-1),Y=v=>pt+(H-pt-pb)*(hi-v)/(hi-lo);
+  let g='';
+  for(const v of [-1000,0,1000,2000,3000]){g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===3000?'#f5a524':'#22302a'}" stroke-width="${v===3000?2:1}" ${v===3000?'stroke-dasharray="6 5"':''}/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end" fill="#93a39b" font-size="12">${v===0?'$0':(v<0?'−':'')+'$'+Math.abs(v/1000)+'k'}</text>`;}
+  const step=W<520?6:4;
+  DATA.forEach((d,i)=>{if(i%step===0||i===n-1)g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle" fill="#93a39b" font-size="12">${W<520?d.n:fd(d.d)}</text>`;});
+  const path=(c)=>c.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+  g+=`<path d="${path(CB)}" fill="none" stroke="#4f8cff" stroke-width="3"/><path d="${path(CA)}" fill="none" stroke="#2ecc71" stroke-width="3.5"/>`;
+  g+=`<circle cx="${X(n-1)}" cy="${Y(CA[n-1])}" r="5" fill="#2ecc71"/><circle cx="${X(n-1)}" cy="${Y(CB[n-1])}" r="5" fill="#4f8cff"/>`;
+  g+=`<line id="hl" y1="${pt}" y2="${H-pb}" stroke="#93a39b" stroke-dasharray="3 4" visibility="hidden"/>`;
+  svg.innerHTML=g;
+  svg.onpointermove=e=>{
+    const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left-pl)/(W-pl-pr)*(n-1)))),d=DATA[i];
+    const hl=document.getElementById('hl');hl.setAttribute('x1',X(i));hl.setAttribute('x2',X(i));hl.setAttribute('visibility','visible');
+    tip.style.display='block';tip.innerHTML=`<b>Día ${d.n}</b> · ${fd(d.d)}<br>A: <span class="${cls(CA[i])}">${fmt(CA[i])}</span> (${fmt(sum(d.A))})<br>B: <span class="${cls(CB[i])}">${fmt(CB[i])}</span> (${fmt(sum(d.B))})`;
+    const tx=Math.min(W-tip.offsetWidth-8,Math.max(8,X(i)+12));tip.style.left=tx+'px';tip.style.top='12px';
+  };
+  svg.onpointerleave=()=>{tip.style.display='none';const hl=document.getElementById('hl');if(hl)hl.setAttribute('visibility','hidden');};
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>
