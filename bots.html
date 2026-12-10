@@ -35,24 +35,38 @@ a:focus-visible{outline:3px solid #f5b942;outline-offset:3px}
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 24px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">El bot de las 3</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #b4c2b9; max-width: 760px">Mira hacia dónde fue el Nasdaq desde las 8:30 hasta las 14:30 (hora de Nueva York). A las 15:00 entra a favor de ese movimiento y a las 15:30 sale. Una operación por día, media hora en el mercado.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px">
-<div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 14px; color: #8fa39a">Días que gana*</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #2fd27a">56%</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Los 5 bots</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #b4c2b9; max-width: 780px">Cada uno opera a una hora fija, con una regla simple. Horarios de Nueva York. Su historial en vivo, día por día, está en la <a href="./">página de resultados</a>.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">El bot de las 3</span>
+<span style="align-self: flex-start; background: #12261b; color: #2fd27a; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px">Todos los días · 15:00 a 15:30</span>
+<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Mira hacia dónde fue el Nasdaq de 8:30 a 14:30. A las 15:00 entra a favor de ese movimiento y a las 15:30 sale.</span>
+<span style="font-size: 14px; line-height: 1.5; color: #8fa39a">Prueba histórica*, 1 contrato: gana el 56% de los días, ~$3.000 por año, peor día −$649.</span>
 </div>
-<div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 14px; color: #8fa39a">Promedio por año, 1 contrato*</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #2fd27a">~$3.000</span>
+<div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">El bot de los lunes</span>
+<span style="align-self: flex-start; background: #12261b; color: #2fd27a; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px">Lunes · 9:30 a 16:00</span>
+<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Compra el lunes a la apertura y vende al cierre del mismo día.</span>
+<span style="font-size: 14px; line-height: 1.5; color: #8fa39a">Prueba histórica*, 1 contrato: 346 lunes, ganó 210, ~$4.300 por año, peor día −$1.576.</span>
 </div>
-<div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 14px; color: #8fa39a">Peor día, 1 contrato*</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #ff7a6e">−$649</span>
+<div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">El bot de la apertura</span>
+<span style="align-self: flex-start; background: #12261b; color: #2fd27a; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px">Días con gap · 10:00 a 10:30</span>
+<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Marca el rango de 9:30 a 10:00 y entra si el precio lo rompe, solo en la dirección del gap de la apertura.</span>
+<span style="font-size: 14px; line-height: 1.5; color: #8fa39a">Entra unas 60 veces por año.</span>
 </div>
-<div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 14px; color: #8fa39a">Peor caída acumulada, 1 contrato*</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #ff7a6e">−$1.670</span>
+<div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">El bot del día 2</span>
+<span style="align-self: flex-start; background: #12261b; color: #2fd27a; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px">2º día hábil del mes · 9:35 a 15:55</span>
+<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Compra el segundo día hábil de cada mes y sale antes del cierre, con un stop de 0,5%.</span>
+<span style="font-size: 14px; line-height: 1.5; color: #8fa39a">Entra 12 veces por año.</span>
+</div>
+<div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">El bot de la Fed</span>
+<span style="align-self: flex-start; background: #12261b; color: #2fd27a; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px">Noche antes de la Fed · 18:05 a 13:55</span>
+<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Compra la noche antes de cada reunión de la Reserva Federal y sale antes del anuncio, con stop de 200 puntos.</span>
+<span style="font-size: 14px; line-height: 1.5; color: #8fa39a">Entra unas 8 veces por año.</span>
 </div>
 </div>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #8fa39a">*Resultados hipotéticos: prueba histórica sobre datos de MNQ de junio 2019 a octubre 2026. Ver advertencia completa al final de la página.</p>
@@ -60,7 +74,7 @@ a:focus-visible{outline:3px solid #f5b942;outline-offset:3px}
 
 <div style="background: #0f1a14; border: 1px solid #1f3a2b; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px">En vivo, desde el 2 de noviembre de 2026</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #b4c2b9; max-width: 800px">Lo opero en dos cuentas de evaluación de fondeo de $50.000 (cuentas simuladas), con 2 contratos. Cada día subo el resultado a Instagram y TikTok, y lo cargo en mi página de resultados, incluidos los días en rojo.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #b4c2b9; max-width: 800px">Los opero en dos cuentas de evaluación de fondeo de $50.000 (cuentas simuladas). Cada día subo el resultado a Instagram y TikTok, y lo cargo en mi página de resultados, incluidos los días en rojo.</p>
 <div style="display: flex; gap: 14px; flex-wrap: wrap">
 <a href="./" style="background: #2fd27a; color: #06130b; font-weight: 800; font-size: 17px; text-decoration: none; padding: 14px 22px; border-radius: 12px">Ver el calendario de resultados</a>
 <a href="https://instagram.com/velita.verde" style="font-weight: 600; font-size: 17px; text-decoration: none; padding: 14px 20px; border-radius: 12px; border: 1px solid #2a3a31">@velita.verde</a>
@@ -69,22 +83,31 @@ a:focus-visible{outline:3px solid #f5b942;outline-offset:3px}
 
 <div id="precios" style="display: flex; flex-direction: column; gap: 24px">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Precios</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px">
 <div style="background: #121915; border: 1px solid #22302a; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <span style="font-weight: 600; color: #8fa39a">Prueba</span>
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700">Gratis</span>
-<span style="font-size: 17px; line-height: 1.5; color: #b4c2b9">7 días con el bot de las 3, para verlo operar en tu simulador antes de pagar.</span>
-</div>
-<div style="background: #12261b; border: 2px solid #2fd27a; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-weight: 600; color: #2fd27a">Bot de las 3</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700">$59<span style="font-size: 20px; color: #b4c2b9"> / mes</span></span>
-<span style="font-size: 17px; line-height: 1.5; color: #b4c2b9">Plan anual: pagás 10 meses y usás 12. Licencia atada a tu usuario de NinjaTrader.</span>
+<span style="font-size: 17px; line-height: 1.5; color: #b4c2b9">7 días para verlos operar en tu simulador antes de pagar.</span>
 </div>
 <div style="background: #121915; border: 1px solid #22302a; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-weight: 600; color: #8fa39a">Pack de bots · próximamente</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700">$119<span style="font-size: 20px; color: #b4c2b9"> / mes</span></span>
-<span style="font-size: 17px; line-height: 1.5; color: #b4c2b9">El bot de las 3 más los bots que hoy estoy probando en simulación, cuando terminen su prueba.</span>
+<span style="font-weight: 600; color: #8fa39a">1 bot, el que elijas</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700">$59<span style="font-size: 20px; color: #b4c2b9"> / mes</span></span>
+<span style="font-size: 17px; line-height: 1.5; color: #b4c2b9">Cualquiera de los 5.</span>
 </div>
+<div style="background: #121915; border: 1px solid #22302a; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-weight: 600; color: #8fa39a">2 bots, los que elijas</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700">$100<span style="font-size: 20px; color: #b4c2b9"> / mes</span></span>
+<span style="font-size: 17px; line-height: 1.5; color: #b4c2b9">Combinalos como quieras.</span>
+</div>
+<div style="background: #12261b; border: 2px solid #2fd27a; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-weight: 600; color: #2fd27a">Los 5 bots</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700">$150<span style="font-size: 20px; color: #b4c2b9"> / mes</span></span>
+<span style="font-size: 17px; line-height: 1.5; color: #b4c2b9">Todos, y prendés los que quieras.</span>
+</div>
+</div>
+<div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 800; font-size: 18px">Vos decidís cuáles operan</span>
+<span style="font-size: 16px; line-height: 1.6; color: #b4c2b9">Con cualquier plan podés activar o desactivar cada bot cuando quieras: uno, dos o los cinco. Para que operen, NinjaTrader tiene que estar abierto, con la compu prendida y cada bot activado en su gráfico. Eso queda a cargo de cada usuario. Plan anual: pagás 10 meses y usás 12.</span>
 </div>
 <a href="https://ig.me/m/velita.verde" style="align-self: flex-start; background: #2fd27a; color: #06130b; font-weight: 800; font-size: 18px; text-decoration: none; padding: 16px 26px; border-radius: 14px">Avisame cuando esté disponible</a>
 </div>
@@ -94,15 +117,15 @@ a:focus-visible{outline:3px solid #f5b942;outline-offset:3px}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
 <div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
 <span style="font-weight: 800; font-size: 18px">¿Qué necesito?</span>
-<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">NinjaTrader 8, un gráfico de MNQ de 5 minutos con el horario completo, y la compu prendida a la hora del bot.</span>
+<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">NinjaTrader 8, un gráfico de MNQ de 5 minutos con el horario completo, y la compu prendida a la hora del bot. Te mando videos de cómo instalar y activar cada uno.</span>
 </div>
 <div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
 <span style="font-weight: 800; font-size: 18px">¿Sirve para cuentas de fondeo?</span>
 <span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Funciona en cualquier cuenta conectada a NinjaTrader. Revisá antes las reglas de tu empresa sobre bots y tamaño de posición.</span>
 </div>
 <div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-weight: 800; font-size: 18px">¿Gana siempre?</span>
-<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">No. Tiene días y meses en pérdida, y en la prueba histórica su peor racha fue de −$1.670 por contrato. Empezá en simulación.</span>
+<span style="font-weight: 800; font-size: 18px">¿Ganan siempre?</span>
+<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">No. Todos tienen días y meses en pérdida, y lo vas a ver en mi página de resultados. Empezá en simulación.</span>
 </div>
 <div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
 <span style="font-weight: 800; font-size: 18px">¿Puedo ver el código?</span>
