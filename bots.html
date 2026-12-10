@@ -36,36 +36,36 @@ a:focus-visible{outline:3px solid #f5b942;outline-offset:3px}
 
 <div style="display: flex; flex-direction: column; gap: 24px">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Los 5 bots</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #b4c2b9; max-width: 780px">Cada uno opera a una hora fija, con una regla simple. Horarios de Nueva York. Su historial en vivo, día por día, está en la <a href="./">página de resultados</a>.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #b4c2b9; max-width: 780px">Cada uno opera a una hora fija, con reglas definidas y sin intervención manual. Horarios de Nueva York. Su historial en vivo, día por día, está en la <a href="./">página de resultados</a>.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
 <div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">El bot de las 3</span>
 <span style="align-self: flex-start; background: #12261b; color: #2fd27a; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px">Todos los días · 15:00 a 15:30</span>
-<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Mira hacia dónde fue el Nasdaq de 8:30 a 14:30. A las 15:00 entra a favor de ese movimiento y a las 15:30 sale.</span>
+<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Opera media hora por día. Analiza cómo viene la sesión y a las 15:00 decide solo si compra o vende. A las 15:30 sale.</span>
 <span style="font-size: 14px; line-height: 1.5; color: #8fa39a">Prueba histórica*, 1 contrato: gana el 56% de los días, ~$3.000 por año, peor día −$649.</span>
 </div>
 <div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">El bot de los lunes</span>
 <span style="align-self: flex-start; background: #12261b; color: #2fd27a; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px">Lunes · 9:30 a 16:00</span>
-<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Compra el lunes a la apertura y vende al cierre del mismo día.</span>
+<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Opera solo los lunes, de la apertura al cierre del mismo día.</span>
 <span style="font-size: 14px; line-height: 1.5; color: #8fa39a">Prueba histórica*, 1 contrato: 346 lunes, ganó 210, ~$4.300 por año, peor día −$1.576.</span>
 </div>
 <div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">El bot de la apertura</span>
-<span style="align-self: flex-start; background: #12261b; color: #2fd27a; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px">Días con gap · 10:00 a 10:30</span>
-<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Marca el rango de 9:30 a 10:00 y entra si el precio lo rompe, solo en la dirección del gap de la apertura.</span>
+<span style="align-self: flex-start; background: #12261b; color: #2fd27a; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px">Algunos días · 10:00 a 10:30</span>
+<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Opera algunos días en la primera hora, según cómo abre el mercado.</span>
 <span style="font-size: 14px; line-height: 1.5; color: #8fa39a">Entra unas 60 veces por año.</span>
 </div>
 <div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">El bot del día 2</span>
-<span style="align-self: flex-start; background: #12261b; color: #2fd27a; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px">2º día hábil del mes · 9:35 a 15:55</span>
-<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Compra el segundo día hábil de cada mes y sale antes del cierre, con un stop de 0,5%.</span>
+<span style="align-self: flex-start; background: #12261b; color: #2fd27a; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px">Un día por mes</span>
+<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Opera un día por mes, dentro de la sesión, con stop de protección.</span>
 <span style="font-size: 14px; line-height: 1.5; color: #8fa39a">Entra 12 veces por año.</span>
 </div>
 <div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">El bot de la Fed</span>
-<span style="align-self: flex-start; background: #12261b; color: #2fd27a; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px">Noche antes de la Fed · 18:05 a 13:55</span>
-<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Compra la noche antes de cada reunión de la Reserva Federal y sale antes del anuncio, con stop de 200 puntos.</span>
+<span style="align-self: flex-start; background: #12261b; color: #2fd27a; font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px">8 veces por año</span>
+<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Opera alrededor de cada reunión de la Reserva Federal y sale antes del anuncio, con stop de protección.</span>
 <span style="font-size: 14px; line-height: 1.5; color: #8fa39a">Entra unas 8 veces por año.</span>
 </div>
 </div>
@@ -145,7 +145,7 @@ a:focus-visible{outline:3px solid #f5b942;outline-offset:3px}
 </div>
 <div style="background: #121915; border: 1px solid #22302a; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
 <span style="font-weight: 800; font-size: 18px">¿Puedo ver el código?</span>
-<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">Se entrega compilado y con licencia. Las reglas de entrada y salida están explicadas en esta página.</span>
+<span style="font-size: 16px; line-height: 1.55; color: #b4c2b9">No. Se entrega compilado y con licencia. En esta página está cuándo opera cada uno; la lógica de entrada es privada.</span>
 </div>
 </div>
 </div>
